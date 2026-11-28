@@ -1,0 +1,89 @@
+
+<!--Titulo de la app-->
+<header class="align-middle">
+  <h1 class="font-black text-[#1a1a1a] font-sans animate-fade-in-up bg-clip-text"><i class="bi bi-sticky pr-4"></i>App de Notas </h1>
+</header>
+
+<!--Seccion del formulario-->
+<section class="mt-4  rounded-2xl border border-zinc-800  p-4 bg-[#F2F6FC] animate-fade-in-up">
+
+  <!--Evento de angular para que el formulario ejecute la funcion de guardar la Nota-->
+  <form (ngSubmit)="saveNote()">
+    <div class="flex gap-2 pb-4 ">
+      <input name="titulo" class="flex-1 rounded-lg  px-3 py-2 ring-1  focus:outline-none"
+             placeholder="Titulo"
+             aria-label="New todo" [(ngModel)]="newTitle" maxlength="20"/> <!--con ngModel le damos a typeScript el contenido que este en el campo de texto-->
+    </div>
+    <div class="flex gap-2 pb-4">
+    <textarea name="contenido" class="flex-1 rounded-lg  px-2 py-6 ring-1  focus:outline-none"
+              placeholder="Contenido"
+              [(ngModel)]="newContent">
+    </textarea>
+    </div>
+    <div class="flex flex-wrap gap-2 pb-4">
+      <div>
+        <input type="radio" name="tag" value="ideas" id="ideas" class="peer sr-only "  [(ngModel)]="newTag"> <!--Con este ngModel le damos al TS la etiqueta elegida para la Nota-->
+        <label for="ideas"
+               class="hover:scale-102 transition-transform inline-flex items-center rounded-3xl cursor-pointer peer-checked:bg-amber-500 peer-checked:ring-2 peer-checked:ring-amber-700 peer-checked:text-white ring-1 ring-amber-500 px-4 py-2 font-medium "><i
+          class="bi bi-lightbulb pr-1"></i>Ideas</label>
+      </div>
+      <div>
+        <input type="radio" name="tag" value="trabajo" id="trabajo" class="peer sr-only" [(ngModel)]="newTag">
+        <label for="trabajo"
+               class="hover:scale-102 transition-transform inline-flex items-center rounded-3xl cursor-pointer peer-checked:bg-emerald-500 peer-checked:ring-2 peer-checked:ring-emerald-700 peer-checked:text-white ring-1 ring-emerald-500 px-4 py-2 font-medium "><i
+          class="bi bi-briefcase pr-1"></i>Trabajo</label>
+      </div>
+      <div>
+        <input type="radio" name="tag" value="personal" id="personal" class="peer sr-only" [(ngModel)]="newTag">
+        <label for="personal"
+               class="hover:scale-102 transition-transform inline-flex items-center rounded-3xl cursor-pointer peer-checked:bg-indigo-500 peer-checked:ring-2 peer-checked:ring-indigo-700 peer-checked:text-white ring-1 ring-indigo-500 px-4 py-2 font-medium "><i
+          class="bi bi-person pr-1"></i>Personal</label>
+      </div>
+    </div>
+    <div class="flex justify-end">
+      <button type="submit"
+              class=" w-full sm:w-auto rounded-2xl cursor-pointer ring-2 hover:bg-blue-400 hover:text-white ring-blue-400 px-4 py-2 font-medium hover:scale-102 transition-transform">
+        <i class="bi bi-plus-lg pr-2"></i>Guardar
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="mt-4 rounded-2xl border border-zinc-800  p-4 bg-[#F2F6FC] animate-fade-in-up">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+    <!--For para mostrar las notas-->
+    @for (nota of notas(); track nota.id) {
+      <!--Uso de clases dinamicas de angular para asignarle color a la nota dependiendo de su etiqueta-->
+      <div class="flex flex-col rounded-lg px-4 py-6  ring-2 shadow-lg h-62 hover:scale-102 transition-transform "
+           [class.ring-emerald-500]="nota.tag === 'trabajo'"
+           [class.ring-amber-500]="nota.tag === 'ideas'"
+           [class.ring-indigo-500]="nota.tag === 'personal'">
+        <div class="flex">
+          <h3 class="text-gray-900 text-base font-medium tracking-tight w-5/6"><strong>{{ nota.titulo }}</strong></h3>
+          <!--Evento click de angular para llamar a la funcion de borrar nota y con el argumento del identificador de la nota a eliminar-->
+          <button (click)="borrarNota(nota.id)"><i class="bi bi-trash3 hover:text-red-500 hover:cursor-pointer w-1/6"></i></button>
+
+        </div>
+        <p class="flex-1 text-black mt-2 text-sm overflow-y-auto wrap-break-word">
+          {{ nota.contenido }}
+        </p>
+        <footer class="flex items-center justify-between pt-3  border-t mt-auto border-gray-100">
+          <p class="text-gray-500 text-xs">{{ nota.date }}</p>
+          <!--Uso del if de angular para cambiar el icono de la nota dependiendo de la etiqueta-->
+          @if (nota.tag === 'personal') {
+            <i class="bi bi-person text-indigo-500 text-2xl"></i>
+          } @else if (nota.tag === 'trabajo') {
+            <i class="bi bi-briefcase pr-1 text-2xl text-emerald-500"></i>
+          } @else {
+            <i class="bi bi-lightbulb pr-1 text-2xl text-amber-500"></i>
+          }
+        </footer>
+      </div>
+      <!--Si no hay notas para mostrar se muestra mensaje-->
+    } @empty {
+      <div class="flex-1 col-span-full p-4 text-center "><p>Aún no has agregado ninguna nota.</p></div>
+    }
+
+  </div>
+</section>
+
