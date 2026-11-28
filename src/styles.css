@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import 'tailwind-animations';
+
+
+body {
+  font-family: system-ui;
+  background-color: #fffff0;
+}
+ h1 {
+   font-size: 3em;
+ }
+
+
