@@ -1,0 +1,29 @@
+
+<!--Uso de clases dinamicas de angular para asignarle color a la nota dependiendo de su etiqueta-->
+
+<div class="flex flex-col rounded-lg px-4 py-6 ring-2 shadow-lg h-62 hover:scale-102 transition-transform animate-blurred-fade-in"
+     [class.ring-emerald-500]="nota().tag === 'trabajo'"
+     [class.ring-amber-500]="nota().tag === 'ideas'"
+     [class.ring-indigo-500]="nota().tag === 'personal'">
+  <div class="flex items-start gap-2">
+    <h3 class="text-gray-900 text-base font-medium tracking-tight flex-1 min-w-0 wrap-break-word">
+      <strong>{{ nota().titulo }}</strong>
+    </h3>
+    <button (click)="borrar.emit(nota().id)" class="shrink-0" aria-label="Borrar nota">
+      <i class="bi bi-trash3 hover:text-red-500 hover:cursor-pointer"></i>
+    </button>
+  </div>
+  <p class="flex-1 text-black mt-2 text-sm overflow-y-auto wrap-break-word">
+    {{ nota().contenido }}
+  </p>
+  <footer class="flex items-center justify-between pt-3 border-t mt-auto border-gray-100">
+    <p class="text-gray-500 text-xs">{{ nota().date }}</p>
+    @if (nota().tag === 'personal') {
+      <i class="bi bi-person text-indigo-500 text-2xl"></i>
+    } @else if (nota().tag === 'trabajo') {
+      <i class="bi bi-briefcase pr-1 text-2xl text-emerald-500"></i>
+    } @else {
+      <i class="bi bi-lightbulb pr-1 text-2xl text-amber-500"></i>
+    }
+  </footer>
+</div>
