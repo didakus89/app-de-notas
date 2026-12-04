@@ -1,13 +1,13 @@
-import { Component, signal } from '@angular/core';
-//import { RouterOutlet } from '@angular/router';
+import {Component} from '@angular/core';
 import {AddNota} from './componentes/add-nota/add-nota';
+import {Notas} from './componentes/notas/notas';
 
 @Component({
-  imports: [AddNota],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [AddNota, Notas],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('notas');
+
 }

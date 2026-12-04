@@ -1,0 +1,43 @@
+<section class="mt-4 rounded-2xl border border-zinc-800  p-4 bg-[#F2F6FC] animate-fade-in-up">
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+    <!--For para mostrar las notas-->
+    @for (nota of notas(); track nota.id) {
+      <!--Animacion de entrada a las notas al hacer scroll-->
+      <div class="timeline-view animate-fade-in-up animate-range-entry">
+      <!--Uso de clases dinamicas de angular para asignarle color a la nota dependiendo de su etiqueta-->
+      <div class="flex flex-col rounded-lg px-4 py-6  ring-2 shadow-lg h-62 hover:scale-102 transition-transform animate-blurred-fade-in "
+           [class.ring-emerald-500]="nota.tag === 'trabajo'"
+           [class.ring-amber-500]="nota.tag === 'ideas'"
+           [class.ring-indigo-500]="nota.tag === 'personal'">
+        <div class="flex items-start gap-2">
+          <h3 class="text-gray-900 text-base font-medium tracking-tight flex-1 min-w-0 wrap-break-word">
+            <strong>{{ nota.titulo }}</strong>
+          </h3>
+          <button (click)="borrarNota(nota.id)" class="shrink-0">
+            <i class="bi bi-trash3 hover:text-red-500 hover:cursor-pointer"></i>
+          </button>
+        </div>
+        <p class="flex-1 text-black mt-2 text-sm overflow-y-auto wrap-break-word">
+          {{ nota.contenido }}
+        </p>
+        <footer class="flex items-center justify-between pt-3  border-t mt-auto border-gray-100">
+          <p class="text-gray-500 text-xs">{{ nota.date }}</p>
+          <!--Uso del if de angular para cambiar el icono de la nota dependiendo de la etiqueta-->
+          @if (nota.tag === 'personal') {
+            <i class="bi bi-person text-indigo-500 text-2xl"></i>
+          } @else if (nota.tag === 'trabajo') {
+            <i class="bi bi-briefcase pr-1 text-2xl text-emerald-500"></i>
+          } @else {
+            <i class="bi bi-lightbulb pr-1 text-2xl text-amber-500"></i>
+          }
+        </footer>
+      </div>
+      </div>
+      <!--Si no hay notas para mostrar se muestra mensaje-->
+    } @empty {
+      <div class="flex-1 col-span-full p-4 text-center "><p>Aún no has agregado ninguna nota.</p></div>
+    }
+
+  </div>
+</section>

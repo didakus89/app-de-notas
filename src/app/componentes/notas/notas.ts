@@ -1,11 +1,19 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {NotasService} from '../../servicios/notasService';
 
 @Component({
-  imports: [],
   selector: 'app-notas',
+  imports: [],
   styleUrl: './notas.css',
   templateUrl: './notas.html',
 })
 export class Notas {
 
+  private notasService = inject(NotasService);
+
+  notas = this.notasService.notas;
+
+  borrarNota(id: number) {
+    this.notasService.borrarNota(id);
+  }
 }
