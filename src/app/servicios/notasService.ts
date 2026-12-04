@@ -22,8 +22,12 @@ export class NotasService {
   }
 
   private cargarNotas(): Nota[] {
-    const notasGuardadas = localStorage.getItem(this.STORAGE_KEY);
-    return notasGuardadas ? JSON.parse(notasGuardadas) : [];
+    try {
+      const notasGuardadas = localStorage.getItem(this.STORAGE_KEY);
+      return notasGuardadas ? JSON.parse(notasGuardadas) : [];
+    } catch {
+      return [];
+    }
   }
 
   agregarNota(titulo: string, contenido: string, tag: string) {
