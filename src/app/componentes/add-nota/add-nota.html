@@ -1,16 +1,16 @@
 
 <!--Seccion del formulario-->
-<section class="mt-4  rounded-2xl border border-zinc-800  p-4 bg-[#F2F6FC] animate-fade-in-up">
+<section class="mt-4  rounded-2xl border  p-4 bg-white border-zinc-200 shadow-sm animate-fade-in-up">
 
   <!--Evento de angular para que el formulario ejecute la funcion de guardar la Nota-->
   <form (ngSubmit)="saveNote()">
     <div class="flex gap-2 pb-4 ">
-      <input name="titulo" class="flex-1 rounded-lg  px-3 py-2 ring-1  focus:outline-none"
+      <input name="titulo" class="flex-1 rounded-lg  px-3 py-2 ring-1 ring-zinc-300 focus:ring-2 focus:ring-blue-400 focus:outline-none"
              placeholder="Titulo"
              aria-label="Titulo" [(ngModel)]="newTitle" maxlength="25"/> <!--con ngModel le damos a typeScript el contenido que este en el campo de texto-->
     </div>
     <div class="flex gap-2 pb-4">
-    <textarea name="contenido" class="flex-1 rounded-lg  px-2 py-6 ring-1  focus:outline-none" maxlength="300"
+    <textarea name="contenido" class="flex-1 rounded-lg  px-2 py-6 ring-1 ring-zinc-300 focus:ring-2 focus:ring-blue-400 focus:outline-none" maxlength="300"
               placeholder="Contenido"
               [(ngModel)]="newContent">
     </textarea>
@@ -34,10 +34,16 @@
                class="hover:scale-102 transition-transform inline-flex items-center rounded-3xl cursor-pointer peer-checked:bg-indigo-500 peer-checked:ring-2 peer-checked:ring-indigo-700 peer-checked:text-white ring-1 ring-indigo-500 px-4 py-2 font-medium "><i
           class="bi bi-person pr-1"></i>Personal</label>
       </div>
+      <div>
+        <input type="radio" name="tag" value="estudio" id="estudio" class="peer sr-only" [(ngModel)]="newTag">
+        <label for="estudio"
+               class="hover:scale-102 transition-transform inline-flex items-center rounded-3xl cursor-pointer peer-checked:bg-sky-500 peer-checked:ring-2 peer-checked:ring-sky-700 peer-checked:text-white ring-1 ring-sky-500 px-4 py-2 font-medium"><i
+          class="bi bi-book pr-1"></i>Estudio</label>
+      </div>
     </div>
     <div class="flex justify-end">
       <button type="submit"
-              class=" w-full sm:w-auto rounded-2xl cursor-pointer ring-2 hover:bg-blue-400 hover:text-white ring-blue-400 px-4 py-2 font-medium hover:scale-102 transition-transform">
+              class=" w-full sm:w-auto rounded-2xl cursor-pointer ring-2 hover:bg-blue-400 hover:text-white bg-blue-500 text-white ring-blue-500 hover:bg-blue-600 px-4 py-2 font-medium hover:scale-102 transition-transform">
         <i class="bi bi-plus-lg pr-2"></i>Guardar
       </button>
     </div>

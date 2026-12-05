@@ -1,16 +1,17 @@
-
 <!--Uso de clases dinamicas de angular para asignarle color a la nota dependiendo de su etiqueta-->
+<div
+  class="flex flex-col rounded-lg px-4 py-6 ring-2 shadow-lg h-62 hover:scale-102 transition-transform animate-blurred-fade-in"
+  [class.ring-emerald-500]="nota().tag === 'trabajo'"
+  [class.ring-amber-500]="nota().tag === 'ideas'"
+  [class.ring-indigo-500]="nota().tag === 'personal'"
+  [class.ring-sky-500]="nota().tag === 'estudio'">
 
-<div class="flex flex-col rounded-lg px-4 py-6 ring-2 shadow-lg h-62 hover:scale-102 transition-transform animate-blurred-fade-in"
-     [class.ring-emerald-500]="nota().tag === 'trabajo'"
-     [class.ring-amber-500]="nota().tag === 'ideas'"
-     [class.ring-indigo-500]="nota().tag === 'personal'">
   <div class="flex items-start gap-2">
     <h3 class="text-gray-900 text-base font-medium tracking-tight flex-1 min-w-0 wrap-break-word">
       <strong>{{ nota().titulo }}</strong>
     </h3>
     <button (click)="borrar.emit(nota().id)" class="shrink-0" aria-label="Borrar nota">
-      <i class="bi bi-trash3 hover:text-red-500 hover:cursor-pointer"></i>
+      <i class="bi bi-trash3 text-zinc-400 hover:text-red-500 hover:cursor-pointer"></i>
     </button>
   </div>
   <p class="flex-1 text-black mt-2 text-sm overflow-y-auto wrap-break-word">
@@ -24,7 +25,9 @@
        [class.bi-briefcase]="nota().tag === 'trabajo'"
        [class.text-emerald-500]="nota().tag === 'trabajo'"
        [class.bi-lightbulb]="nota().tag === 'ideas'"
-       [class.text-amber-500]="nota().tag === 'ideas'"></i>
+       [class.text-amber-500]="nota().tag === 'ideas'"
+       [class.bi-book]="nota().tag === 'estudio'"
+       [class.text-sky-500]="nota().tag === 'estudio'"></i>
 
   </footer>
 </div>
